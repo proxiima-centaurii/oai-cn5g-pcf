@@ -16,10 +16,12 @@ using namespace oai::common::sbi;
 
 oai::pcf::api::api_response pcc_rules_handler::pcc_rule_pcc_rule_id_delete(
     const std::string& pccRuleId) {
-  return handle_request_with_error_handling([&]() -> bool {
-    Logger::pcf_db().info("Deleting PccRule with id %s", pccRuleId);
-    return db_connector->deletePccRule(pccRuleId);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        Logger::pcf_db().info("Deleting PccRule with id %s", pccRuleId);
+        return db_connector->deletePccRule(pccRuleId);
+      },
+      http_status_code::NO_CONTENT);
 }
 
 oai::pcf::api::api_response pcc_rules_handler::pcc_rule_pcc_rule_id_get(
@@ -41,20 +43,24 @@ oai::pcf::api::api_response pcc_rules_handler::pcc_rule_pcc_rule_id_put(
     return response;
   }
 
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = pccRule;
-    Logger::pcf_db().info("Updating PccRule %s", json_data.dump());
-    return db_connector->updatePccRule(pccRule);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = pccRule;
+        Logger::pcf_db().info("Updating PccRule %s", json_data.dump());
+        return db_connector->updatePccRule(pccRule);
+      },
+      http_status_code::OK);
 }
 
 oai::pcf::api::api_response pcc_rules_handler::pcc_rule_post(
     const oai::_3gpp::model::PccRule& pccRule) {
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = pccRule;
-    Logger::pcf_db().info("Creating PccRule: %s", json_data.dump());
-    return db_connector->createPccRule(pccRule);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = pccRule;
+        Logger::pcf_db().info("Creating PccRule: %s", json_data.dump());
+        return db_connector->createPccRule(pccRule);
+      },
+      http_status_code::CREATED);
 }
 
 oai::pcf::api::api_response pcc_rules_handler::pcc_rules_get() {

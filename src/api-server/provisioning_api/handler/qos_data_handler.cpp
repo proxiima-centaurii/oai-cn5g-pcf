@@ -16,10 +16,12 @@ using namespace oai::common::sbi;
 
 oai::pcf::api::api_response qos_data_handler::qos_data_qos_id_delete(
     const std::string& qosId) {
-  return handle_request_with_error_handling([&]() -> bool {
-    Logger::pcf_db().info("Deleting QoSData with id %s", qosId);
-    return db_connector->deleteQosData(qosId);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        Logger::pcf_db().info("Deleting QoSData with id %s", qosId);
+        return db_connector->deleteQosData(qosId);
+      },
+      http_status_code::NO_CONTENT);
 }
 
 oai::pcf::api::api_response qos_data_handler::qos_data_qos_id_get(
@@ -41,20 +43,24 @@ oai::pcf::api::api_response qos_data_handler::qos_data_qos_id_put(
     return response;
   }
 
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = qosData;
-    Logger::pcf_db().info("Updating QoSData %s", json_data.dump());
-    return db_connector->updateQosData(qosData);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = qosData;
+        Logger::pcf_db().info("Updating QoSData %s", json_data.dump());
+        return db_connector->updateQosData(qosData);
+      },
+      http_status_code::OK);
 }
 
 oai::pcf::api::api_response qos_data_handler::qos_data_post(
     const oai::_3gpp::model::QosData& qosData) {
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = qosData;
-    Logger::pcf_db().info("Creating QosData:  %s", json_data.dump());
-    return db_connector->createQosData(qosData);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = qosData;
+        Logger::pcf_db().info("Creating QosData:  %s", json_data.dump());
+        return db_connector->createQosData(qosData);
+      },
+      http_status_code::CREATED);
 }
 
 oai::pcf::api::api_response qos_data_handler::qos_data_get() {

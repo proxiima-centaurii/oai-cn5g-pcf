@@ -17,10 +17,12 @@ using namespace oai::common::sbi;
 oai::pcf::api::api_response
 dnn_policy_decisions_handler::dnn_policy_decision_dnn_delete(
     const std::string& dnn) {
-  return handle_request_with_error_handling([&]() -> bool {
-    Logger::pcf_db().info("Deleting dnn policy decision with dnn %s", dnn);
-    return db_connector->deleteDnnPolicyDecision(dnn);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        Logger::pcf_db().info("Deleting dnn policy decision with dnn %s", dnn);
+        return db_connector->deleteDnnPolicyDecision(dnn);
+      },
+      http_status_code::NO_CONTENT);
 }
 
 oai::pcf::api::api_response
@@ -45,21 +47,27 @@ dnn_policy_decisions_handler::dnn_policy_decision_dnn_put(
     return response;
   }
 
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = dnnPolicyDecision;
-    Logger::pcf_db().info("Updating dnn policy decision %s", json_data.dump());
-    return db_connector->updateDnnPolicyDecision(dnnPolicyDecision);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = dnnPolicyDecision;
+        Logger::pcf_db().info(
+            "Updating dnn policy decision %s", json_data.dump());
+        return db_connector->updateDnnPolicyDecision(dnnPolicyDecision);
+      },
+      http_status_code::OK);
 }
 
 oai::pcf::api::api_response
 dnn_policy_decisions_handler::dnn_policy_decision_post(
     const oai::pcf::provisioning::model::DnnPolicyDecision& dnnPolicyDecision) {
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = dnnPolicyDecision;
-    Logger::pcf_db().info("Creating dnn policy decision: %s", json_data.dump());
-    return db_connector->createDnnPolicyDecision(dnnPolicyDecision);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = dnnPolicyDecision;
+        Logger::pcf_db().info(
+            "Creating dnn policy decision: %s", json_data.dump());
+        return db_connector->createDnnPolicyDecision(dnnPolicyDecision);
+      },
+      http_status_code::CREATED);
 }
 
 oai::pcf::api::api_response

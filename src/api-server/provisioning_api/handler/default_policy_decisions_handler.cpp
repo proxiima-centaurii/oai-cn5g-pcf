@@ -26,10 +26,12 @@ api_response default_policy_decisions_handler::default_decision_get() {
 api_response default_policy_decisions_handler::default_decision_put(
     const std::vector<std::string>& pccRules) {
   nlohmann::json json_data = pccRules;
-  return handle_request_with_error_handling([&]() -> bool {
-    Logger::pcf_db().info("Set default policy rules: %s", json_data.dump());
-    return db_connector->setDefaultPolicyDecision(pccRules);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        Logger::pcf_db().info("Set default policy rules: %s", json_data.dump());
+        return db_connector->setDefaultPolicyDecision(pccRules);
+      },
+      http_status_code::OK);
 }
 
 }  // namespace oai::pcf::provisioning::api

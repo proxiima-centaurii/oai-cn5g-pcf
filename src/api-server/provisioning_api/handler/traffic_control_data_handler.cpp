@@ -17,10 +17,12 @@ using namespace oai::common::sbi;
 oai::pcf::api::api_response
 traffic_control_data_handler::traffic_control_data_tc_id_delete(
     const std::string& tcId) {
-  return handle_request_with_error_handling([&]() -> bool {
-    Logger::pcf_db().info("Deleting TrafficControlData with id %s", tcId);
-    return db_connector->deleteTrafficControlData(tcId);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        Logger::pcf_db().info("Deleting TrafficControlData with id %s", tcId);
+        return db_connector->deleteTrafficControlData(tcId);
+      },
+      http_status_code::NO_CONTENT);
 }
 
 oai::pcf::api::api_response
@@ -34,11 +36,14 @@ traffic_control_data_handler::traffic_control_data_tc_id_put(
     return response;
   }
 
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = trafficControlData;
-    Logger::pcf_db().info("Updating TrafficControlData %s", json_data.dump());
-    return db_connector->updateTrafficControlData(trafficControlData);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = trafficControlData;
+        Logger::pcf_db().info(
+            "Updating TrafficControlData %s", json_data.dump());
+        return db_connector->updateTrafficControlData(trafficControlData);
+      },
+      http_status_code::OK);
 }
 
 oai::pcf::api::api_response
@@ -55,11 +60,14 @@ traffic_control_data_handler::traffic_control_data_tc_id_get(
 oai::pcf::api::api_response
 traffic_control_data_handler::traffic_control_data_post(
     const oai::_3gpp::model::TrafficControlData& trafficControlData) {
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = trafficControlData;
-    Logger::pcf_db().info("Creating TrafficControlData: %s", json_data.dump());
-    return db_connector->createTrafficControlData(trafficControlData);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = trafficControlData;
+        Logger::pcf_db().info(
+            "Creating TrafficControlData: %s", json_data.dump());
+        return db_connector->createTrafficControlData(trafficControlData);
+      },
+      http_status_code::CREATED);
 }
 
 oai::pcf::api::api_response

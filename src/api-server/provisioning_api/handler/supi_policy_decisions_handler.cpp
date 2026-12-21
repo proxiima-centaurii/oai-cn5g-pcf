@@ -28,10 +28,13 @@ supi_policy_decisions_handler::supi_policy_decision_supi_get(
 oai::pcf::api::api_response
 supi_policy_decisions_handler::supi_policy_decision_supi_delete(
     const std::string& supi) {
-  return handle_request_with_error_handling([&]() -> bool {
-    Logger::pcf_db().info("Deleting supi policy decision with supi %s", supi);
-    return db_connector->deleteSupiPolicyDecision(supi);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        Logger::pcf_db().info(
+            "Deleting supi policy decision with supi %s", supi);
+        return db_connector->deleteSupiPolicyDecision(supi);
+      },
+      http_status_code::NO_CONTENT);
 }
 
 oai::pcf::api::api_response
@@ -46,23 +49,28 @@ supi_policy_decisions_handler::supi_policy_decision_supi_put(
     return response;
   }
 
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = supiPolicyDecision;
-    Logger::pcf_db().info("Updating supi policy decision %s", json_data.dump());
-    return db_connector->updateSupiPolicyDecision(supiPolicyDecision);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = supiPolicyDecision;
+        Logger::pcf_db().info(
+            "Updating supi policy decision %s", json_data.dump());
+        return db_connector->updateSupiPolicyDecision(supiPolicyDecision);
+      },
+      http_status_code::OK);
 }
 
 oai::pcf::api::api_response
 supi_policy_decisions_handler::supi_policy_decision_post(
     const oai::pcf::provisioning::model::SupiPolicyDecision&
         supiPolicyDecision) {
-  return handle_request_with_error_handling([&]() -> bool {
-    nlohmann::json json_data = supiPolicyDecision;
-    Logger::pcf_db().info(
-        "Creating supi policy decision: %s", json_data.dump());
-    return db_connector->createSupiPolicyDecision(supiPolicyDecision);
-  });
+  return handle_request_with_error_handling(
+      [&]() -> bool {
+        nlohmann::json json_data = supiPolicyDecision;
+        Logger::pcf_db().info(
+            "Creating supi policy decision: %s", json_data.dump());
+        return db_connector->createSupiPolicyDecision(supiPolicyDecision);
+      },
+      http_status_code::CREATED);
 }
 
 oai::pcf::api::api_response

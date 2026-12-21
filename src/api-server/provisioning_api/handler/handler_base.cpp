@@ -14,13 +14,13 @@ using namespace oai::pcf::app;
 using namespace oai::common::sbi;
 
 oai::pcf::api::api_response handler_base::handle_request_with_error_handling(
-    std::function<bool()> db_operation) {
+    std::function<bool()> db_operation, uint16_t success_status) {
   oai::pcf::api::api_response response;
 
   try {
     if (db_connector) {
       if (db_operation()) {
-        response.status_code = http_status_code::OK;
+        response.status_code = success_status;
       } else {
         response.status_code = http_status_code::CONFLICT;
       }

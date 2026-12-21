@@ -16,7 +16,7 @@ class handler_base {
  public:
  protected:
   oai::pcf::api::api_response handle_request_with_error_handling(
-      std::function<bool()> db_operation);
+      std::function<bool()> db_operation, uint16_t success_status);
   oai::pcf::api::api_response handle_request_with_error_handling_json_body(
       std::function<nlohmann::json()> db_operation);
 };
